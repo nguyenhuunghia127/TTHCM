@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Tư Tưởng Hồ Chí Minh (2026 - 2027)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brandHome" role="button" tabindex="0" title="Về trang tổng quan">
+          <div class="brand-badge" aria-hidden="true">★</div>
+          <div>
+            <h1 class="brand-title">Tư Tưởng Hồ Chí Minh</h1>
+            <p class="brand-sub">Ngân hàng câu hỏi 2026 – 2027 • 135 câu toàn diện</p>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Chế độ ôn tập">
+          <button class="nav-btn active" data-tab="overview">
+            <span class="nav-icon">📊</span><span>Tổng quan</span>
+          </button>
+          <button class="nav-btn" data-tab="mcq">
+            <span class="nav-icon">📝</span><span>Trắc nghiệm</span><span class="nav-count">90</span>
+          </button>
+          <button class="nav-btn" data-tab="short">
+            <span class="nav-icon">⚡</span><span>Trả lời ngắn</span><span class="nav-count">40</span>
+          </button>
+          <button class="nav-btn" data-tab="essay">
+            <span class="nav-icon">📖</span><span>Tự luận</span><span class="nav-count">5</span>
+          </button>
+          <button class="nav-btn" data-tab="search">
+            <span class="nav-icon">🔍</span><span>Tra cứu</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="global-progress-pill" id="globalProgressPill" title="Tiến độ tổng thể">
+            <span class="dot"></span>
+            <span id="globalProgressText">0 / 135</span>
+          </div>
+          <button class="icon-btn" id="themeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Chuyển giao diện Sáng / Tối">
+            🌙
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="hero-card">
+          <div class="hero-left">
+            <span class="eyebrow">Lộ trình ôn tập toàn diện</span>
+            <h2>Chinh phục trọn bộ 135 câu Tư tưởng Hồ Chí Minh</h2>
+            <p>
+              Bao gồm đầy đủ <strong>90 câu trắc nghiệm (6 chương)</strong>, <strong>40 câu trả lời ngắn</strong> và <strong>5 câu tự luận kèm thang điểm</strong>. Toàn bộ tiến độ của bạn được tự động lưu trên trình duyệt.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="btnQuickPractice">Luyện trắc nghiệm tiếp</button>
+              <button class="btn btn-accent" id="btnQuickExam">Thi thử 30 câu</button>
+              <button class="btn btn-outline" id="btnQuickShort">Ôn Flashcard ngắn</button>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="ring-wrap">
+              <svg class="progress-ring" viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+                <circle class="ring-fill" id="overallRingFill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+              </svg>
+              <div class="ring-center">
+                <span class="ring-pct" id="overallPct">0%</span>
+                <span class="ring-label">Hoàn thành</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-title">Trắc nghiệm đã đúng</span>
+              <span class="kpi-badge green">90 câu</span>
+            </div>
+            <div class="kpi-value" id="kpiMcqCorrect">0 / 90</div>
+            <div class="kpi-sub" id="kpiMcqAccuracy">Chưa có lượt làm bài</div>
+          </div>
+          <div class="kpi-card clickable" id="kpiWrongCard" title="Nhấn để ôn ngay các câu làm sai">
+            <div class="kpi-top">
+              <span class="kpi-title">Câu làm sai cần ôn</span>
+              <span class="kpi-badge red">Ôn lại</span>
+            </div>
+            <div class="kpi-value" id="kpiMcqWrong">0</div>
+            <div class="kpi-sub">Nhấn để luyện lại các câu sai →</div>
+          </div>
+          <div class="kpi-card clickable" id="kpiShortCard" title="Nhấn để ôn 40 câu trả lời ngắn">
+            <div class="kpi-top">
+              <span class="kpi-title">Trả lời ngắn đã thuộc</span>
+              <span class="kpi-badge blue">40 câu</span>
+            </div>
+            <div class="kpi-value" id="kpiShortMastered">0 / 40</div>
+            <div class="kpi-sub">Ôn bằng Flashcard &amp; Tự điền →</div>
+          </div>
+          <div class="kpi-card clickable" id="kpiEssayCard" title="Nhấn để ôn 5 câu tự luận">
+            <div class="kpi-top">
+              <span class="kpi-title">Tự luận đã thuộc</span>
+              <span class="kpi-badge gold">5 câu</span>
+            </div>
+            <div class="kpi-value" id="kpiEssayMastered">0 / 5</div>
+            <div class="kpi-sub">Học theo dàn ý &amp; che ý →</div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <h3>Tiến độ theo từng chương (Trắc nghiệm)</h3>
+            <p>Mỗi chương gồm 15 câu hỏi trọng tâm. Chọn một chương để luyện tập hoặc thi thử riêng.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm danger-text" id="btnResetProgress">Đặt lại tiến độ</button>
+        </div>
+
+        <div class="chapter-grid" id="chapterGrid"></div>
+      </section>
+
+      <!-- TAB 2: MCQ -->
+      <section id="tab-mcq" class="tab-panel">
+        <div class="toolbar-card">
+          <div class="mode-pills">
+            <button class="pill-btn active" id="mcqModePracticeBtn" data-mcq-mode="practice">Luyện tập</button>
+            <button class="pill-btn" id="mcqModeExamBtn" data-mcq-mode="exam">Thi thử tính giờ</button>
+          </div>
+
+          <div class="toolbar-controls" id="mcqPracticeControls">
+            <select id="mcqChapterFilter" class="select-input" aria-label="Lọc theo chương">
+              <option value="all">Tất cả 6 chương (90 câu)</option>
+              <option value="1">Chương 1 (15 câu)</option>
+              <option value="2">Chương 2 (15 câu)</option>
+              <option value="3">Chương 3 (15 câu)</option>
+              <option value="4">Chương 4 (15 câu)</option>
+              <option value="5">Chương 5 (15 câu)</option>
+              <option value="6">Chương 6 (15 câu)</option>
+            </select>
+            <select id="mcqStatusFilter" class="select-input" aria-label="Lọc theo trạng thái">
+              <option value="all">Mọi trạng thái</option>
+              <option value="unanswered">Chưa làm</option>
+              <option value="wrong">Đang làm sai</option>
+              <option value="correct">Đã làm đúng</option>
+              <option value="starred">Đánh dấu ⭐</option>
+            </select>
+            <input type="search" id="mcqSearchInput" class="text-input" placeholder="Tìm câu hỏi hoặc đáp án..." />
+          </div>
+        </div>
+
+        <!-- Practice Sub-controls -->
+        <div class="subbar" id="mcqPracticeSubbar">
+          <div class="subbar-left">
+            <label class="toggle-chip">
+              <input type="checkbox" id="toggleSingleView" checked />
+              <span>Xem từng câu (Focus)</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="toggleShuffleOptions" />
+              <span>Trộn A/B/C/D</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="toggleShowAnswerKey" />
+              <span>Hiện đáp án ngay</span>
+            </label>
+            <button class="btn btn-ghost btn-sm" id="btnShuffleMcqOrder">🔀 Trộn thứ tự câu</button>
+            <button class="btn btn-ghost btn-sm" id="btnResetMcqOrder">↺ Thứ tự gốc</button>
+          </div>
+          <div class="subbar-right">
+            <span class="counter-badge" id="mcqFilteredCount">90 câu</span>
+          </div>
+        </div>
+
+        <!-- Practice View -->
+        <div id="mcqPracticeContainer"></div>
+
+        <!-- Exam Setup / Active / Result View -->
+        <div id="mcqExamContainer" class="hidden"></div>
+      </section>
+
+      <!-- TAB 3: SHORT ANSWERS -->
+      <section id="tab-short" class="tab-panel">
+        <div class="toolbar-card">
+          <div class="mode-pills">
+            <button class="pill-btn active" data-short-mode="flashcard">Flashcard lật thẻ</button>
+            <button class="pill-btn" data-short-mode="typecheck">Tự điền &amp; So sánh</button>
+            <button class="pill-btn" data-short-mode="list">Danh sách 40 câu</button>
+          </div>
+          <div class="toolbar-controls">
+            <select id="shortStatusFilter" class="select-input" aria-label="Lọc trạng thái câu trả lời ngắn">
+              <option value="all">Tất cả (40 câu)</option>
+              <option value="unmastered">Chưa thuộc</option>
+              <option value="mastered">Đã thuộc ✅</option>
+              <option value="starred">Đánh dấu ⭐</option>
+            </select>
+            <input type="search" id="shortSearchInput" class="text-input" placeholder="Tìm trong 40 câu trả lời ngắn..." />
+            <button class="btn btn-ghost btn-sm" id="btnShuffleShort">🔀 Trộn</button>
+          </div>
+        </div>
+
+        <div id="shortContainer"></div>
+      </section>
+
+      <!-- TAB 4: ESSAY -->
+      <section id="tab-essay" class="tab-panel">
+        <div class="essay-layout">
+          <aside class="essay-sidebar">
+            <div class="sidebar-title">5 Câu Tự Luận Trọng Tâm</div>
+            <div id="essayNavList" class="essay-nav-list"></div>
+          </aside>
+
+          <div class="essay-main">
+            <div class="toolbar-card compact">
+              <div class="mode-pills">
+                <button class="pill-btn active" data-essay-mode="full">Xem đầy đủ</button>
+                <button class="pill-btn" data-essay-mode="recall">Che ý chi tiết</button>
+                <button class="pill-btn" data-essay-mode="scratchpad">Ẩn để tự viết nháp</button>
+              </div>
+              <div class="essay-actions" id="essayTopActions"></div>
+            </div>
+            <div id="essayContent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: GLOBAL SEARCH -->
+      <section id="tab-search" class="tab-panel">
+        <div class="search-hero">
+          <h3>Tra cứu nhanh toàn bộ 135 câu</h3>
+          <p>Hỗ trợ tìm có dấu hoặc không dấu (ví dụ: <code>van hoa</code>, <code>1991</code>, <code>can kiem</code>, <code>mat tran</code>).</p>
+          <div class="search-box-lg">
+            <input type="search" id="globalSearchInput" class="text-input lg" placeholder="Nhập từ khóa cần tra cứu..." />
+            <div class="search-type-pills">
+              <button class="pill-btn active" data-search-type="all">Tất cả</button>
+              <button class="pill-btn" data-search-type="mcq">Trắc nghiệm (90)</button>
+              <button class="pill-btn" data-search-type="short">Trả lời ngắn (40)</button>
+              <button class="pill-btn" data-search-type="essay">Tự luận (5)</button>
+            </div>
+          </div>
+        </div>
+        <div id="globalSearchResults"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Dữ liệu trích xuất nguyên bản từ <strong>BỘ NGÂN HÀNG CÂU HỎI_TT HCM_2026_2027.docx</strong></span>
+      <span class="kbd-hints">Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án • <kbd>←</kbd>/<kbd>→</kbd> chuyển câu • <kbd>Space</kbd> lật thẻ • <kbd>/</kbd> tra cứu</span>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
